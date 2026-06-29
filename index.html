@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Kanban - Task Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-list-check"></i></div>
+                <div>
+                    <h1>Zenith Kanban</h1>
+                    <p>Streamline your workflow in real-time</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="loadDemoBtn" class="btn btn-secondary"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Demo</button>
+                <button id="archiveBtn" onclick="archive()" class="btn btn-secondary"><i class="fa-solid fa-box-archive"></i> Archive</button>
+                
+                 <button class=" btn btn-secondary" data-column="Done" onclick="pop()">
+    Add New<i class="fa-solid fa-plus"></i>
+</button>
+                <buttonid="themeToggleBtn" class="btn btn-icon"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </header>
+
+        <section class="stats-container">
+            <div class="stats-card card-total">
+                <div class="stats-info">
+                    <span>TOTAL TASKS</span>
+                    <strong id="statTotal">0</strong>
+                </div>
+                <div class="stats-icon"><i class="fa-solid fa-cubes"></i></div>
+            </div>
+            <div class="stats-card card-progress">
+                <div class="stats-info">
+                    <span>IN PROGRESS</span>
+                    <strong id="statProgress">0</strong>
+                </div>
+                <div class="stats-icon spin-icon"><i class="fa-solid fa-spinner"></i></div>
+            </div>
+            <div class="stats-card card-completed">
+                <div class="stats-info">
+                    <span>COMPLETED</span>
+                    <strong id="statCompleted">0</strong>
+                </div>
+                <div class="stats-icon"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+            <div class="stats-card card-overdue">
+                <div class="stats-info">
+                    <span>OVERDUE</span>
+                    <strong id="statOverdue">0</strong>
+                </div>
+                <div class="stats-icon blink-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+            </div>
+            <div class="stats-card card-rate">
+                <div class="stats-info-rate">
+                    <span>COMPLETION RATE</span>
+                    <strong id="statRate">0%</strong>
+                </div>
+                <div class="progress-bar-wrapper">
+                    <div id="statProgressFill" class="progress-bar-fill" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+<div id="archivePopup" class="hidden archive-popup">
+
+    <div class="archive-content">
+
+        <div class="archive-header">
+            <h2>Archive Tasks</h2>
+
+            <buttonclass="close-archive"onclick="closeArchive()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="archiveList"></div>
+
+    </div>
+
+</div>
+        <section class="filter-container">
+            <div class="search-box">
+               
+               <form class="search-form" id="searchForm" onsubmit="match()">
+
+    <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search tasks by their title. it will find 100 percent acurate search"
+    >
+
+    <button type="submit" id="search">
+    Look
+    </button>
+
+</form>
+
+            </div>
+            <div class="filter-actions">
+                <div class="select-wrapper">
+                    <i class="fa-solid fa-filter icon-left"></i>
+                    <selectid="priorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="select-wrapper">
+                    <selectid="sortBySelect">
+                        <option value="newest">Date Created (Newest)</option>
+                        <option value="oldest">Date Created (Oldest)</option>
+                        <option value="priority">Priority</option>
+                        <option value="dueDate">Due Date</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <main class="kanban-board">
+            <div class="kanban-column" data-status="To Do">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span class="dot dot-todo"></span>
+                        <h2>To Do</h2>
+                        <span class="column-count" id="countTodo">0</span>
+                    </div>
+                </div>
+                <div class="task-list" id="listTodo"></div>
+            </div>
+
+            <div class="kanban-column" data-status="In Progress">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span class="dot dot-progress"></span>
+                        <h2>In Progress</h2>
+                        <span class="column-count" id="countProgress">0</span>
+                    </div>
+                </div>
+                <div class="task-list" id="listProgress"></div>
+            </div>
+
+            <div class="kanban-column" data-status="Done">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span class="dot dot-done"></span>
+                        <h2>Done</h2>
+                        <span class="column-count" id="countDone">0</span>
+                    </div>
+</button>
+                </div>
+                <div class="task-list" id="listDone"></div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay hidden" id="taskModal">
+        <div class="modal-content fade-in">
+            <div class="modal-header">
+                <h3 id="modalTitleText">Create Task</h3>
+                <button class="close-modal-btn" id="closeModalBtn" onclick="closepop()">&times;</button>
+            </div>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <div class="form-group">
+                    <label for="taskTitle">Title</label>
+                    <input type="text" required id="taskTitle" placeholder="Enter title">
+                    <span class="error-msg" id="titleError">Title must be at least 3 characters</span>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" required rows="3" placeholder="Enter description"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select required id="taskPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDueDate">Due Date</label>
+                        <input type="date" required id="taskDueDate">
+                        <span class="error-msg" id="dateError">Please select a due date</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="taskTags">Tags <span class="label-hint">(Type tag and press Enter)</span></label>
+                    <div class="tags-input-container" id="tagsContainer">
+                        <input type="text" required id="taskTagsInput" placeholder="Add a tag...">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="taskColumn">Assigned Column</label>
+                    <select id="taskColumn" required>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Done">Done</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveTaskBtn">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   <script src="js/filters.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

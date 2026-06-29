@@ -1,0 +1,253 @@
+/* ===========================
+   KEYFRAME ANIMATIONS
+=========================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes popUp {
+    0% {
+        transform: scale(.8);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Apply Animations */
+
+.main-header,
+.stats-card,
+.filter-container,
+.task-card {
+    animation: fadeIn .5s ease;
+}
+
+.modal-content {
+    animation: zoomIn .3s ease;
+}
+
+.kanban-column {
+    animation: slideLeft .5s ease;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+
+/* Large Tablet */
+
+@media (max-width: 1200px) {
+    body{
+        height: auto;
+    }
+    .stats-container {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .kanban-board {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .filter-actions select {
+        width: 100%;
+    }
+
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .kanban-column {
+        min-height: auto;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .task-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .logo-area h1 {
+        font-size: 18px;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .main-header {
+        padding: 15px;
+    }
+
+    .stats-card {
+        padding: 16px;
+    }
+
+    .stats-info strong {
+        font-size: 24px;
+    }
+
+    .stats-info-rate strong {
+        font-size: 20px;
+    }
+
+    .task-card {
+        padding: 16px;
+    }
+
+    .task-card h3 {
+        font-size: 15px;
+    }
+
+    .task-card p {
+        font-size: 12px;
+    }
+
+    .column-title h2 {
+        font-size: 15px;
+    }
+
+    .modal-content {
+        padding: 16px;
+    }
+
+}
+
+/* Extra Small Devices */
+
+@media (max-width: 360px) {
+
+    .header-actions {
+        flex-direction: column;
+    }
+
+    .btn,
+    .btn-icon {
+        width: 100%;
+    }
+
+    .task-actions {
+        flex-wrap: wrap;
+    }
+
+    .priority-badge {
+        font-size: 9px;
+    }
+
+}
