@@ -1,13 +1,15 @@
-<<<<<<< HEAD
+
 # Zenith Kanban - Interactive Task Manager
 
 Zenith Kanban is a modern, responsive project management board designed to help users streamline their daily workflows in real-time. Built using vanilla JavaScript and structured into modular files, it allows users to create, sort, filter, and track tasks dynamically across customized progress columns. The application automatically calculates performance metrics and safely syncs all task data locally so you never lose your progress.
 
 ## Live Demo
-🔗 **[Click here to view the Live Project]https://safinafatima61-gif.github.io/-task-manager-Safina-Fatima/   git
-## Live Link: [ safina-task-manager.netlify.app] 
- Netlify Note: 
----
+🔗 [Click here to view the Live Project]
+https://safinafatima61-gif.github.io/-task-manager-Safina-Fatima/git
+
+##Netlify  Live Link:
+[ safina-task-manager.netlify.app] 
+ 
 
 ## Core Features Implemented
 * **Dynamic Board State Control:** Move cards seamlessly between 'To Do', 'In Progress', and 'Done' columns using quick-action directional arrows.
@@ -108,11 +110,12 @@ git push origin main --force
 Follow these simple step-by-step instructions to get the project running on your computer:
 
 Download or Clone the Files:
+
+
 Clone this repository using git:  link 
 git clone  https://github.com/safinafatima61-gif/-task-manager-Safina-Fatima.git
 
 
 
 =======
-# -TASK-MANAGER-SAFINA-FATIMA-MAIN
->>>>>>> 330917c214056f538f0579959fce4dd270f7f449
+
