@@ -4,8 +4,9 @@
 Zenith Kanban is a modern, responsive project management board designed to help users streamline their daily workflows in real-time. Built using vanilla JavaScript and structured into modular files, it allows users to create, sort, filter, and track tasks dynamically across customized progress columns. The application automatically calculates performance metrics and safely syncs all task data locally so you never lose your progress.
 
 ## Live Demo
-🔗 [Click here to view the Live Project]
-https://safinafatima61-gif.github.io/-task-manager-Safina-Fatima/git
+Your site is live at
+https://safinafatima61-gif.github.io/-TASK-MANAGER-SAFINA-FATIMA-MAIN/
+
 
 ##Netlify  Live Link:
 [ safina-task-manager.netlify.app] 
